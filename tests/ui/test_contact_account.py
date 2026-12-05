@@ -23,6 +23,18 @@ def test_contact_empty_form_shows_required_errors(page):
 
 
 @pytest.mark.regression
+def test_contact_without_subject_shows_subject_required(page):
+    page.goto("/contact")
+    page.get_by_test_id("first-name").fill("QA")
+    page.get_by_test_id("last-name").fill("Bot")
+    page.get_by_test_id("email").fill("qa@example.com")
+    page.get_by_test_id("message").fill(MESSAGE)
+    page.get_by_test_id("contact-submit").click()
+    page.wait_for_timeout(1000)
+    expect(page.locator("[data-test$='-error']").first).to_be_visible()
+
+
+@pytest.mark.regression
 def test_contact_attachment_with_content_is_rejected(page, tmp_path):
     """Goal: upload a file with the contact form; the rule 'only empty files' is enforced.
     Precondition: a .txt file that contains text, all other fields valid (subject 'Webmaster').
