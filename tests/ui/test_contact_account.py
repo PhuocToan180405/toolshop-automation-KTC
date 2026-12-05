@@ -1,4 +1,4 @@
-﻿"""UI - contact form validation, file upload, and logged-in account (spec 3.2, 3.4)."""
+"""UI - contact form validation, file upload, and logged-in account (spec 3.2, 3.4)."""
 import pytest
 from playwright.sync_api import expect
 
@@ -24,14 +24,16 @@ def test_contact_empty_form_shows_required_errors(page):
 
 @pytest.mark.regression
 def test_contact_without_subject_shows_subject_required(page):
-    page.goto("/contact")
-    page.get_by_test_id("first-name").fill("QA")
-    page.get_by_test_id("last-name").fill("Bot")
-    page.get_by_test_id("email").fill("qa@example.com")
-    page.get_by_test_id("message").fill(MESSAGE)
-    page.get_by_test_id("contact-submit").click()
-    page.wait_for_timeout(1000)
-    expect(page.locator("[data-test$='-error']").first).to_be_visible()
+    """Goal: the contact form requires a subject before submission.
+    Precondition: guest user (not logged in) fills all other fields validly.
+    Expected: exactly one validation error reading 'Subject is required'."""
+    contact = ContactPage(page).open()
+    contact.first_name.fill("QA")
+    contact.last_name.fill("Bot")
+    contact.email.fill("qa@example.com")
+    contact.message.fill(MESSAGE)
+    contact.submit()
+    expect(contact.errors).to_have_text(["Subject is required"])
 
 
 @pytest.mark.regression
