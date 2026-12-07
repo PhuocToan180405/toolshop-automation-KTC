@@ -118,15 +118,11 @@ Xem chi tiết 9 lỗi thật (kèm ảnh chụp bằng chứng trong `docs/scre
 
 ## 5. Ảnh CI và Trace Viewer
 
-*(Sau khi mở PR #3 và CI chạy xong, chụp ảnh lưu thành `docs/screenshots/ci-green.png` và `docs/screenshots/trace-viewer.png`, rồi bỏ ghi chú này và thay bằng 2 dòng ảnh dưới đây:)*
-
-<!--
 ### GitHub Actions CI (3 trình duyệt xanh + job BUGGY chạy regression)
 ![CI Green](docs/screenshots/ci-green.png)
 
 ### Playwright Trace Viewer (bằng chứng lỗi từ artifact report-buggy)
 ![Trace Viewer](docs/screenshots/trace-viewer.png)
--->
 
 ## 6. Sử dụng AI
 
